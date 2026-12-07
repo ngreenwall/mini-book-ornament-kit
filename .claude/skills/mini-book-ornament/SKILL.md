@@ -38,7 +38,7 @@ Write results next to their kind: PDFs in cover-art, models in models. Never ove
 ## Hanging book (single ornament, hanger=true)
 - One book hangs on its own, standing up, head edge on top. A pocket is cut into the head edge over the page block, between the covers (the covers stay solid), with a bar across the middle like a belt loop. The ribbon goes in one side, under the bar, out the other, then gets knotted.
 - Settings: pocket_w 14, pocket_d 4.5, curved pocket ends (radius 4.5) so the ribbon slides through, bar_w 3, bar_t 2.5 (thickened from 2.0 for strength), bar_r 0.8 rounded inner corners, 2.0 mm ribbon gap.
-- Thin hanger printed and worked great. The regular hanger is not test printed yet: suggest a test print first.
+- Thin and regular hangers are both test printed.
 - Getting the sketch right took three rounds. Restate the reading in words (where the cut sits, what stays solid) before building.
 
 ## Working rules for model changes
