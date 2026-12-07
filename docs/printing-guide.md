@@ -28,7 +28,7 @@ STL is the standard 3D print file that any slicer opens. A slicer is the app tha
 
 | File | What it is | Thickness |
 |---|---|---|
-| `mini-book-hanging-regular.stl` | Hanging book (not test printed yet) | 3/8 in |
+| `mini-book-hanging-regular.stl` | Hanging book | 3/8 in |
 | `mini-book-hanging-thin.stl` | Hanging book | 1/4 in |
 
 Every book has a 55 degree taper: the page block flares out to each cover, so the underside of the top cover prints cleanly without supports.
