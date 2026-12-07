@@ -21,7 +21,7 @@ There are three ways to make covers, from easiest to most powerful.
 
 ## A. Draw by hand
 
-Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf) or [`blank-wraps-thin.pdf`](../templates/blank-wraps-thin.pdf) on sticker paper at 100% scale. Each sheet has 6 blank wraps with the folds dashed and the ribbon slot outlined. Draw, cut, wrap.
+Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf) or [`blank-wraps-thin.pdf`](../templates/blank-wraps-thin.pdf) on sticker paper at 100% scale. Each sheet has 6 blank wraps with the folds dashed and the ribbon slot outlined. Draw, then follow [Cut and wrap](printing-guide.md#4-cut-and-wrap), including the ribbon slits on stack books.
 
 ## B. Design in any app
 
@@ -51,7 +51,7 @@ The spine text should read top to bottom, as on a real book on a shelf. If your 
 
 ## C. Ask Claude
 
-This is where the skills earn their keep. Scans of real dust jackets are messy: tilted, wrong proportions, price stickers, text right on the edge, spines far wider than a mini book. The `mini-book-ornament` skill holds every rule learned from fixing those, and the scripts do the precise work.
+Real dust jacket scans are messy, so the `mini-book-ornament` skill and its scripts handle the fixing for you.
 
 1. Scan or photograph the cover. Ideally scan the whole dust jacket flat (back, spine and front in one image), with a little margin past the edges. If your scanner is too small, scan it in overlapping pieces. Phone photos of a real book work too: one straight-on photo per panel.
 2. Save the image(s) into `cover-art/cover-art-base/`.

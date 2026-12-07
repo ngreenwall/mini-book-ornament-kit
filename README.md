@@ -37,17 +37,15 @@
 2. **Make covers.** Each book gets one wrap (back, spine, front) on sticker paper. Six wraps fit on a Letter page.
 3. **Wrap and stack.** Cut, stick, thread onto a ribbon with a washer at each end.
 
-You can make covers three ways:
+You can make covers three ways ([cover guide](docs/cover-guide.md)):
 
 - **Draw by hand** on the blank sheets.
 - **Design your own** in any app using the guide images.
 - **Ask Claude** to turn a scan or photo of a real book cover into a print-ready wrap.
 
-The third way is where the Claude skills come in.
-
 ## Using it with Claude
 
-Real dust jacket scans are messy: they're tilted, the proportions don't match a mini book, the spine text is too wide, and back-cover text runs right to the cut edge. This kit includes three **skills**: instruction files that teach Claude the whole process, so it gets covers right the first time.
+This kit includes three **skills**: instruction files that teach Claude how to turn messy cover scans into print-ready wraps, and how to model and print the books.
 
 | Skill | What it teaches Claude |
 |---|---|
@@ -118,30 +116,7 @@ Cowork and the Claude desktop and web apps use skills you upload once to your ac
 5. In Cowork, give Claude access to the unzipped folder. In a regular chat, upload the scripts and your scan instead.
 6. Ask for a cover as in Option 1. Claude installs the Python packages it needs the first time.
 
-Claude Code is smoother for this project because it runs everything on your own computer and can open the preview images directly. Cowork works too.
-
-## Folder map
-
-```
-mini-book-ornament-kit/
-├── README.md            you are here
-├── CLAUDE.md            project notes Claude Code reads first
-├── setup.sh             one-time Python setup for the cover scripts
-├── requirements.txt     Python packages the scripts need
-├── models/
-│   ├── stacked/         stack books + ribbon washer
-│   ├── hanging/         single hanging books
-│   └── source/          OpenSCAD source + export script
-├── templates/           blank wrap sheets + design guide PNGs
-├── docs/                printing guide, cover guide
-├── photos/              photos of finished ornaments
-├── cover-art/
-│   ├── cover-art-base/  put your scans and photos here
-│   ├── panels/          finished front/spine/back PNGs (example_* is a sample)
-│   └── scripts/         the cover tools
-├── .claude/skills/      skills for Claude Code
-└── cowork-skills/       the same skills zipped for Cowork / Claude app
-```
+## Your covers stay private
 
 Your covers, scans and print sheets stay on your computer. `.gitignore` keeps them out of git, since most book cover art is copyrighted.
 

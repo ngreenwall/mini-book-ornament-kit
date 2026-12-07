@@ -7,7 +7,7 @@ This guide covers everything from 3D printing the books to hanging the finished 
 - **A 3D printer.** These were designed and tested on a Bambu Lab P1S. Any printer that handles small PLA parts well should work.
 - **PLA filament in white or cream.** The page edges show, so a paper color looks right.
 - **Sticker sheets.** Printable vinyl or thin matte or gloss sticker paper, full sheet, US Letter. Match it to your printer: inkjet paper for inkjet printers, laser paper for laser printers.
-  What I used: [this printable vinyl sticker paper](https://www.amazon.com/dp/B07T83CSCG), on an Epson ET-3950 inkjet, with print quality set to high and paper type set to glossy photo.
+- **What I used.** [This printable vinyl sticker paper](https://www.amazon.com/dp/B07T83CSCG) on an Epson ET-3950 inkjet, with quality set to high and paper type set to glossy photo.
 - **Ribbon.** 1/4 in (6.35 mm) satin ribbon. Thicker ribbon such as grosgrain or velvet needs the bigger washer setting (see below).
 - **An X-Acto or craft knife and a metal ruler**, or a paper trimmer, for cutting the wraps.
 - **A large-eye needle** that your ribbon fits through, for threading the stack.
@@ -64,10 +64,11 @@ A stack of 6 regular books is about 2.25 in tall. Each book is 2.25 x 1.5 in.
 
 Each wrap is one strip: back cover, spine, front cover, left to right. The top of the strip is the top of the book.
 
-1. Cut on the thin outline around each wrap. The small tick marks outside the art show the corners, the two folds and the ribbon slot centers.
-2. Peel the backing and line up the spine panel with the book's spine first, using the fold ticks as your guide.
-3. Smooth the sticker around onto the front and back covers.
-4. On stack books, cut a slit through the sticker over the ribbon slot with an X-Acto knife, on both the front and back covers. The slot sits in the center of each cover.
+1. Cut on the thin outline around each wrap with a sharp X-Acto knife and a metal ruler. The small tick marks outside the art show the corners, the two folds and the ribbon slot centers.
+2. Peel back a bit of the backing at the front cover end and line the sticker up on the front cover.
+3. Slowly work around from the front, over the spine, to the back, peeling and smoothing as you go.
+4. Smooth through a piece of paper, not with bare fingers, which can rub off the ink. Work out all the bubbles.
+5. On stack books, cut a slit through the sticker over the ribbon slot, on both the front and back covers. The slot sits in the center of each cover.
 
 ## 5. Assemble the stack
 
