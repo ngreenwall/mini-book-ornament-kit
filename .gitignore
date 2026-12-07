@@ -18,3 +18,8 @@ cover-art/scripts/*.png
 
 # Full-size photo originals stay local (large, and they carry GPS location)
 photos/originals/
+
+# Personal notes and work log (Claude Code reads CLAUDE.local.md automatically)
+CLAUDE.local.md
+docs/WORKLOG.md
+docs/private/

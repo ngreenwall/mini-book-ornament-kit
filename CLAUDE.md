@@ -31,7 +31,7 @@
 
 ## Rules that matter
 - Inches in, mm in code. Print sheets at 100% scale, never fit to page.
-- Remove stickers and price tags. Ask before cleaning off stains and wear.
+- Keep stains and wear on covers: they give the mini book character. Remove only stickers, price tags and library labels, unless the user asks for a clean cover.
 - No wonky covers: leave small offsets that would need risky fixes, and report them.
 - Seams are an eye check: always open preflight_sheet_seams.png and the preview images.
 - Book cover art is usually copyrighted. Keep the user's covers on their computer; .gitignore already keeps them out of git.
