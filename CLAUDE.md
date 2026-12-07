@@ -5,7 +5,7 @@
 ## Read first
 - Skills live in .claude/skills/: mini-book-ornament (covers, models, sheets), openscad-p1s-model and bambu-print-checklist (generic printing rules). Use mini-book-ornament for any cover, model or sheet request.
 - docs/printing-guide.md covers printing and assembly. docs/cover-guide.md covers making covers.
-- The scripts in cover-art/scripts and models/mini_book.scad are the source of truth. Read and patch them; do not rewrite from memory.
+- The scripts in cover-art/scripts and models/source/mini_book.scad are the source of truth. Read and patch them; do not rewrite from memory.
 
 ## Setup
 - Run `./setup.sh` once. It makes the Python venv at .venv and installs requirements.txt.
@@ -13,7 +13,7 @@
 - If there is no .venv (for example in Cowork or a cloud chat), `pip install -r requirements.txt` and use python3.
 
 ## Folders
-- models/: STLs, mini_book.scad (source of all book models), ribbon_washer.scad, make_models.sh. Never overwrite old STLs; `models/make_models.sh TAG` exports new names.
+- models/stacked/ (mini-book-stacked-regular, -thin, ribbon-washer), models/hanging/ (mini-book-hanging-regular, -thin), models/source/ (mini_book.scad, ribbon_washer.scad, make_models.sh). All books use the 55 degree taper. Never overwrite STLs; `models/source/make_models.sh TAG` exports new files with -TAG added.
 - cover-art/: cover-art-base/ (the user's scans and photos), panels/ (finished NAME_front, NAME_spine, NAME_back PNGs; example_* is a sample book), scripts/, print sheets book-wraps-setN.pdf, sheets.txt.
 - templates/: panel guide PNGs and blank wrap sheets, rebuilt by scripts/make_templates.py.
 

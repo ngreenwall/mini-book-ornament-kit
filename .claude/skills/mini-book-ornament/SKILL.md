@@ -18,14 +18,14 @@ The maker prints mini books on a 3D printer (designed and tested on a Bambu Lab 
 ## Folder layout (this repo)
 - CLAUDE.md (start here), .claude/skills/ (this skill and the two printing skills), .venv (Python venv for the scripts, made by setup.sh)
 - cover-art/: print sheets book-wraps-set1.pdf, set2... (sheets.txt lists the books and size of each set; a set marked locked is never rebuilt), sheet-backups/ (old versions of set PDFs), cover-art-base/ (original images), panels/ (finished NAME_front, NAME_spine, NAME_back .png; example_* is a sample book), scripts/ (the Python helpers)
-- models/: the STLs, mini_book.scad (source of all of them), make_models.sh, ribbon_washer.scad and .stl
+- models/: stacked/ (stack books and ribbon washer STLs), hanging/ (hanging book STLs), source/ (mini_book.scad, ribbon_washer.scad, make_models.sh)
 - templates/: guide PNGs for designing panels by hand and blank wrap sheets (rebuilt by scripts/make_templates.py)
 Save finished panels to panels/ so a sheet can be rebuilt later without redoing the image work.
 Write results next to their kind: PDFs in cover-art, models in models. Never overwrite earlier STLs; export new versions under new names and say which to print and which old files are safe to delete.
 
 ## Final design (settled and test printed)
-- Six finals in models/, all exported by models/make_models.sh: mini_book_regular_straight.stl, mini_book_regular_taper55.stl (3/8 in), mini_book_thin_straight.stl, mini_book_thin_taper55.stl (1/4 in), mini_book_hanger_regular_taper55.stl, mini_book_hanger_thin_taper55.stl. After any change to mini_book.scad, run `./make_models.sh TAG` with a new tag (e.g. v2): it writes mini_book_*_TAG.stl and refuses to overwrite existing STLs. Source is mini_book.scad: taper_h = 0.70 gives taper55, taper_h = 0 gives the original straight book. Thin: add -D 'book_thick=0.25*25.4'.
-- Taper: the page block flares out to each cover at 55 degrees from vertical (1.0 mm inset over 0.70 mm height), so the underside of the top cover prints with no supports. Thin and regular taper55 both printed clean in PLA. 55 degrees is proven only on this 1 mm flare. Use 45 degrees for any larger overhang.
+- Finals: models/stacked/mini-book-stacked-regular.stl (3/8 in), mini-book-stacked-thin.stl (1/4 in), ribbon-washer.stl; models/hanging/mini-book-hanging-regular.stl, mini-book-hanging-thin.stl. All use the 55 degree taper. After any change to models/source/mini_book.scad, run `models/source/make_models.sh TAG` with a new tag (e.g. v2): it writes the same names with -TAG added into stacked/ and hanging/ and refuses to overwrite existing STLs. taper_h = 0.70 gives the taper, taper_h = 0 the old straight book (not exported by default). Thin: add -D 'book_thick=0.25*25.4'.
+- Taper: the page block flares out to each cover at 55 degrees from vertical (1.0 mm inset over 0.70 mm height), so the underside of the top cover prints with no supports. Thin and regular tapered books both printed clean in PLA. 55 degrees is proven only on this 1 mm flare. Use 45 degrees for any larger overhang.
 - Spine: a flat, full-height wall, flush with the covers, so the spine sticker sits correctly. Do NOT inset, taper or remove the spine face. A wedge on the spine wall's inner face (module spine_chamfer) bevels the head and tail recess against the wall at the same slope as the cover flares. It is a vertical extrusion, so it needs no support.
 - Tried and rejected: removing the spine wall, a full 1 mm spine inset, and a shallow 0.4 mm spine inset. The spine stays flat so the sticker fits.
 - Print the thin version first as the test for any model change.
@@ -46,7 +46,7 @@ Write results next to their kind: PDFs in cover-art, models in models. Never ove
 - Headless openscad cannot write PNG here, and a quick matplotlib render sorts faces wrongly. Check geometry with projection(cut=true) sections exported as SVG and read the corner points, and compare STL volumes between versions.
 
 ## OpenSCAD model
-The source of truth is models/mini_book.scad (all six variants, hanger included). Read it before any change; do not rebuild it from memory. Export everything with `models/make_models.sh TAG` (new tag each change). Variants: `-D 'taper_h=0'` straight, `-D 'book_thick=0.25*25.4'` thin, `-D 'hanger=true'` hanging. If openscad is missing: `install it from openscad.org (Mac: `brew install --cask openscad`; Linux: `apt-get install -y openscad`)`.
+The source of truth is models/source/mini_book.scad (all book variants, hanger included). Read it before any change; do not rebuild it from memory. Export everything with `models/source/make_models.sh TAG` (new tag each change). Variants: `-D 'taper_h=0'` straight, `-D 'book_thick=0.25*25.4'` thin, `-D 'hanger=true'` hanging. If openscad is missing: `install it from openscad.org (Mac: `brew install --cask openscad`; Linux: `apt-get install -y openscad`)`.
 
 ## Which tool (decide first)
 | What the scan looks like | Tool |

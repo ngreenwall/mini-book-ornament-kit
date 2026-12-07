@@ -13,19 +13,24 @@ This guide covers everything from 3D printing the books to hanging the finished 
 
 ## 1. Pick your models
 
-All files are in [`models/`](../models). STL is the standard 3D print file that any slicer opens. A slicer is the app that turns a model into printer instructions, such as Bambu Studio, PrusaSlicer or Cura.
+STL is the standard 3D print file that any slicer opens. A slicer is the app that turns a model into printer instructions, such as Bambu Studio, PrusaSlicer or Cura.
+
+**Stacked ornament**: [`models/stacked/`](../models/stacked)
 
 | File | What it is | Thickness |
 |---|---|---|
-| `mini_book_regular_taper55.stl` | Stack book (recommended) | 3/8 in |
-| `mini_book_thin_taper55.stl` | Stack book, thin | 1/4 in |
-| `mini_book_regular_straight.stl` | Stack book, older straight edge | 3/8 in |
-| `mini_book_thin_straight.stl` | Stack book, thin, straight edge | 1/4 in |
-| `mini_book_hanger_thin_taper55.stl` | Single hanging book | 1/4 in |
-| `mini_book_hanger_regular_taper55.stl` | Single hanging book (not test printed yet) | 3/8 in |
-| `ribbon_washer.stl` | Washer for the top and bottom of a stack | 2 mm |
+| `mini-book-stacked-regular.stl` | Stack book | 3/8 in |
+| `mini-book-stacked-thin.stl` | Stack book, thin | 1/4 in |
+| `ribbon-washer.stl` | Washer for the top and bottom of the stack (print 2) | 2 mm |
 
-**"taper55" or "straight"?** Pick taper55. The page block flares out to each cover at a 55 degree angle, so the underside of the top cover prints cleanly without supports. The straight version is the original design and can sag a little under the top cover.
+**Single hanging book**: [`models/hanging/`](../models/hanging)
+
+| File | What it is | Thickness |
+|---|---|---|
+| `mini-book-hanging-regular.stl` | Hanging book (not test printed yet) | 3/8 in |
+| `mini-book-hanging-thin.stl` | Hanging book | 1/4 in |
+
+Every book has a 55 degree taper: the page block flares out to each cover, so the underside of the top cover prints cleanly without supports.
 
 **Regular or thin?** It's purely a look. Mixing sizes in one stack is fine, but each print sheet holds one size, so you'll print separate sheets for each.
 
@@ -79,6 +84,6 @@ The hanger books have no center slot. A pocket is cut into the top edge with a b
 
 ## Changing the models
 
-The models come from [`models/mini_book.scad`](../models/mini_book.scad), written in [OpenSCAD](https://openscad.org), a free app that builds 3D models from code. All the sizes are named settings at the top of the file. Run `models/make_models.sh v2` (pick any new tag) to export all six book variants with the tag in their names. Your earlier files are never overwritten.
+The models come from [`models/source/mini_book.scad`](../models/source/mini_book.scad), written in [OpenSCAD](https://openscad.org), a free app that builds 3D models from code. All the sizes are named settings at the top of the file. Run `models/source/make_models.sh v2` (pick any new tag) to export all five models into `stacked/` and `hanging/` with the tag added to their names. Your earlier files are never overwritten.
 
-For thick ribbon, open `ribbon_washer.scad` and set `hole_w = 2.5` and `hole_l = 7.5`.
+For thick ribbon, open `models/source/ribbon_washer.scad` and set `hole_w = 2.5` and `hole_l = 7.5`.

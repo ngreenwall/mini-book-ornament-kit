@@ -4,15 +4,16 @@
 
 <!-- PHOTOS: add hero shot of the stack, single hanging book, close-up, bare prints -->
 
-> **Just want to print?** Grab the files from [`models/`](models) and follow the [printing guide](docs/printing-guide.md).
+> **Just want to print?** Grab the files from [`models/stacked/`](models/stacked) or [`models/hanging/`](models/hanging) and follow the [printing guide](docs/printing-guide.md).
 <!-- MakerWorld link goes here once the model is posted -->
 
 ## What's in here
 
 | What | Where | What it's for |
 |---|---|---|
-| **3D models (STL)** | [`models/`](models) | Stack books (regular and thin), single hanging books, ribbon washer |
-| **Model source** | [`models/mini_book.scad`](models/mini_book.scad) | Change sizes in OpenSCAD and export new STLs |
+| **Stacked books (STL)** | [`models/stacked/`](models/stacked) | Regular and thin books for the stack, plus the ribbon washer |
+| **Hanging books (STL)** | [`models/hanging/`](models/hanging) | Regular and thin single hanging books |
+| **Model source** | [`models/source/`](models/source) | Change sizes in OpenSCAD and export new STLs |
 | **Printing guide** | [`docs/printing-guide.md`](docs/printing-guide.md) | Print settings, cutting, wrapping, assembling the stack |
 | **Cover guide** | [`docs/cover-guide.md`](docs/cover-guide.md) | Three ways to make covers, sizes, tips |
 | **Blank wrap sheets** | [`templates/blank-wraps-regular.pdf`](templates/blank-wraps-regular.pdf), [`thin`](templates/blank-wraps-thin.pdf) | Print and draw covers by hand |
@@ -117,7 +118,10 @@ mini-book-ornament-kit/
 ├── CLAUDE.md            project notes Claude Code reads first
 ├── setup.sh             one-time Python setup for the cover scripts
 ├── requirements.txt     Python packages the scripts need
-├── models/              STLs + OpenSCAD source
+├── models/
+│   ├── stacked/         stack books + ribbon washer
+│   ├── hanging/         single hanging books
+│   └── source/          OpenSCAD source + export script
 ├── templates/           blank wrap sheets + design guide PNGs
 ├── docs/                printing guide, cover guide
 ├── cover-art/

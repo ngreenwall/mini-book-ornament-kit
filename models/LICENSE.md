@@ -1,6 +1,6 @@
 # Model license: CC BY-NC 4.0
 
-The 3D models in this folder (STL files, mini_book.scad, ribbon_washer.scad) are
+The 3D models in this folder and its subfolders (stacked/, hanging/ and source/) are
 Copyright (c) 2026 Nate Greenwall and licensed under the
 Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
 https://creativecommons.org/licenses/by-nc/4.0/
