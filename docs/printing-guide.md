@@ -36,6 +36,10 @@ Every book has a 55 degree taper: the page block flares out to each cover, so th
 
 A stack of 6 regular books is about 2.25 in tall. Each book is 2.25 x 1.5 in.
 
+![Bare prints: stack books, hanging books and washers](../photos/blank-prints.jpg)
+
+*Left: stack books, ribbon slot in the center. Right: hanging books, ribbon pocket and bar in the top edge. Front: ribbon washers, printed in black to match the ribbon.*
+
 ## 2. Print settings
 
 | Setting | Value | Why |
@@ -72,7 +76,9 @@ Each wrap is one strip: back cover, spine, front cover, left to right. The top o
 4. Make the hanging loop above the top washer at the size you want.
 5. Going down: thread back down through the top washer, each book in reverse order, and the bottom washer.
 6. Tie a double knot under the bottom washer and trim the ends. The washers stop the knot pulling through and protect the ribbon at the top slot.
-7. Twist the books slightly so every front cover peeks out.
+7. Twist the books slightly so every front cover peeks out, or keep them square to show the spines.
+
+<img src="../photos/stacked-spines.jpg" width="360" alt="Finished stack: loop on top, double knot and trimmed ends below the bottom washer">
 
 ## Single hanging book
 

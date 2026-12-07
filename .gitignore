@@ -15,3 +15,6 @@ cover-art/book-wraps-set*.pdf
 cover-art/sheets.txt
 cover-art/sheet-backups/
 cover-art/scripts/*.png
+
+# Full-size photo originals stay local (large, and they carry GPS location)
+photos/originals/

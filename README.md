@@ -2,7 +2,12 @@
 
 3D-printed mini books wrapped in printed sticker-paper covers. Stack six on a ribbon for a Christmas ornament, or hang one on its own.
 
-<!-- PHOTOS: add hero shot of the stack, single hanging book, close-up, bare prints -->
+<p align="center">
+  <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with printed covers on a black ribbon, washer on top">
+  <img src="photos/stacked-spines.jpg" width="380" alt="Spines of the six-book stack, ribbon loop on top and knot below">
+</p>
+
+<!-- PHOTO TODO: single hanging book with cover and ribbon -->
 
 > **Just want to print?** Grab the files from [`models/stacked/`](models/stacked) or [`models/hanging/`](models/hanging) and follow the [printing guide](docs/printing-guide.md).
 <!-- MakerWorld link goes here once the model is posted -->
@@ -24,6 +29,11 @@
 ## How it works
 
 1. **Print the books.** PLA, no supports.
+
+   <img src="photos/blank-prints.jpg" width="500" alt="Bare printed books: two stack books with the ribbon slot, two hanging books with the pocket and bar, and two black washers">
+
+   *Left: stack books with the ribbon slot. Right: hanging books with the ribbon pocket in the top edge. Front: ribbon washers.*
+
 2. **Make covers.** Each book gets one wrap (back, spine, front) on sticker paper. Six wraps fit on a Letter page.
 3. **Wrap and stack.** Cut, stick, thread onto a ribbon with a washer at each end.
 
@@ -124,6 +134,7 @@ mini-book-ornament-kit/
 │   └── source/          OpenSCAD source + export script
 ├── templates/           blank wrap sheets + design guide PNGs
 ├── docs/                printing guide, cover guide
+├── photos/              photos of finished ornaments
 ├── cover-art/
 │   ├── cover-art-base/  put your scans and photos here
 │   ├── panels/          finished front/spine/back PNGs (example_* is a sample)
