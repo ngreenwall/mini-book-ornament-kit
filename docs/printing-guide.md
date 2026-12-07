@@ -7,6 +7,7 @@ This guide covers everything from 3D printing the books to hanging the finished 
 - **A 3D printer.** These were designed and tested on a Bambu Lab P1S. Any printer that handles small PLA parts well should work.
 - **PLA filament in white or cream.** The page edges show, so a paper color looks right.
 - **Sticker sheets.** Printable vinyl or thin matte or gloss sticker paper, full sheet, US Letter. Match it to your printer: inkjet paper for inkjet printers, laser paper for laser printers.
+  What I used: [this printable vinyl sticker paper](https://www.amazon.com/dp/B07T83CSCG), on an Epson ET-3950 inkjet, with print quality set to high and paper type set to glossy photo.
 - **Ribbon.** 1/4 in (6.35 mm) satin ribbon. Thicker ribbon such as grosgrain or velvet needs the bigger washer setting (see below).
 - **An X-Acto or craft knife and a metal ruler**, or a paper trimmer, for cutting the wraps.
 - **A large-eye needle** that your ribbon fits through, for threading the stack.
