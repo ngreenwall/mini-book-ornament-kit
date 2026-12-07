@@ -1,0 +1,17 @@
+# Python
+.venv
+.venv.nosync/
+__pycache__/
+*.bak
+.DS_Store
+
+# Your own cover work stays on your computer (book art is usually copyrighted)
+cover-art/cover-art-base/*
+!cover-art/cover-art-base/.gitkeep
+cover-art/panels/*
+!cover-art/panels/.gitkeep
+!cover-art/panels/example_*.png
+cover-art/book-wraps-set*.pdf
+cover-art/sheets.txt
+cover-art/sheet-backups/
+cover-art/scripts/*.png

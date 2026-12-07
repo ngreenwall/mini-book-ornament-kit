@@ -1,0 +1,75 @@
+# Cover guide
+
+There are three ways to make covers, from easiest to most powerful.
+
+| Way | You need | Best for |
+|---|---|---|
+| A. Draw by hand | A printer and pens | Kids, quick gifts |
+| B. Design in any app | Canva, Figma, Photoshop, Procreate... | Your own original designs |
+| C. Ask Claude | Claude Code or Cowork, plus this repo | Real book covers from scans or photos |
+
+## Sizes at a glance
+
+| Part | Finished size | With bleed |
+|---|---|---|
+| Front and back panels | 1.5 x 2.25 in (38.1 x 57.15 mm) | 38.7 x 58.35 mm |
+| Spine, regular book | 3/8 x 2.25 in (9.525 x 57.15 mm) | 9.525 x 58.35 mm |
+| Spine, thin book | 1/4 x 2.25 in (6.35 x 57.15 mm) | 6.35 x 58.35 mm |
+| Full wrap, regular | 3.375 x 2.25 in | |
+
+**Bleed** is 0.6 mm of extra art past the cut line, so a slightly off cut never leaves a white edge. Keep text at least 1.5 mm inside the cut line.
+
+## A. Draw by hand
+
+Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf) or [`blank-wraps-thin.pdf`](../templates/blank-wraps-thin.pdf) on sticker paper at 100% scale. Each sheet has 6 blank wraps with the folds dashed and the ribbon slot outlined. Draw, cut, wrap.
+
+## B. Design in any app
+
+1. Start from the guide images in [`templates/`](../templates):
+   - `guide-front.png` and `guide-back.png`: 1592 x 2400 px
+   - `guide-spine-regular.png`: 392 x 2400 px
+   - `guide-spine-thin.png`: 261 x 2400 px
+2. Put the guide on its own layer and design underneath it.
+   - Gray = bleed, which gets trimmed off. Fill it with your background.
+   - Red = cut line.
+   - Orange dashed = keep text inside this line.
+   - Blue = fold.
+   - Rounded box = where the ribbon slot goes on stack books. Keep important art away from it.
+3. Hide the guide and export each panel as PNG at the same pixel size.
+4. Name them `NAME_front.png`, `NAME_spine.png` and `NAME_back.png`, where NAME is a short word with no spaces, such as `gatsby`. Put them in `cover-art/panels/`.
+5. Build the print sheet. You can ask Claude, or run it yourself after setup (see the README):
+
+```bash
+cd cover-art/scripts
+../../.venv/bin/python sheets.py add gatsby          # regular book
+../../.venv/bin/python sheets.py add gatsby --thin   # thin book
+```
+
+What it does and why: `sheets.py` adds your book to the first print sheet with a free slot, up to 6 per page, so you don't waste sticker paper. It writes `cover-art/book-wraps-set1.pdf` (then set2, set3...) and keeps a backup of the previous version in `cover-art/sheet-backups/`. Run `sheets.py list` to see what's on each sheet.
+
+The spine text should read top to bottom, as on a real book on a shelf. If your spine image is wider than it is tall, the script rotates it for you.
+
+## C. Ask Claude
+
+This is where the skills earn their keep. Scans of real dust jackets are messy: tilted, wrong proportions, price stickers, text right on the edge, spines far wider than a mini book. The `mini-book-ornament` skill holds every rule learned from fixing those, and the scripts do the precise work.
+
+1. Scan or photograph the cover. Ideally scan the whole dust jacket flat (back, spine and front in one image), with a little margin past the edges. If your scanner is too small, scan it in overlapping pieces. Phone photos of a real book work too: one straight-on photo per panel.
+2. Save the image(s) into `cover-art/cover-art-base/`.
+3. Ask Claude something like:
+   > Make a mini book cover from cover-art-base/gatsby.jpg. Regular size.
+4. Claude will confirm the book size and where it sees the folds, then:
+   - straighten the scan
+   - cut the panels
+   - rebuild the spine if the text is too wide
+   - pull text away from the cut edges
+   - check everything
+   - add the cover to a print sheet
+5. Look at the preview images it shows you before printing.
+
+Good inputs make good covers:
+
+- **Resolution.** Scans should be at least 1000 px tall for the cover. Low-res images print soft, and Claude will warn you.
+- **One kind of source for all three panels.** A clean digital front next to a photographed back won't match in color.
+- **Spine photos at least 150 px wide.**
+
+Book cover art belongs to its publisher and artist. Covers made this way are for your own ornaments, not for sale.

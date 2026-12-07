@@ -1,0 +1,7 @@
+# Python packages the cover scripts need (Python 3.10 or newer).
+numpy
+pillow>=10.1
+scipy
+reportlab
+opencv-python-headless
+pymupdf
