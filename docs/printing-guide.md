@@ -61,12 +61,13 @@ Each wrap is one strip: back cover, spine, front cover, left to right. The top o
 
 ## 5. Assemble the stack
 
-1. Cut the ribbon. Length = 2 x (hanging drop + 2.25 + 2) + 3 inches. The drop is how far below the branch you want the stack to sit.
-2. Fold the ribbon in half. The fold becomes the hanging loop.
-3. Thread the ribbon through the eye of a large needle. The needle makes it easy to push through the slits.
-4. Thread both strands down through a washer, then through each book's slot, front cover up and spines facing the same way.
-5. Thread both strands through a second washer under the bottom book, then knot them. The washers stop the knot pulling through and protect the ribbon at the top.
-6. Twist the books slightly so every front cover peeks out.
+1. Cut the ribbon. Length = 2 x (hanging drop + 2.25 + 2) + 3 inches. The drop is how far above the stack you want the loop to reach.
+2. Thread one end of the ribbon through the eye of a large needle. The needle makes it easy to push through the slits.
+3. Going up: thread through the bottom washer, then up through the bottom book. Keep going up through each book, front covers up and spines facing the same way. Finish by going through the top washer.
+4. Make the hanging loop above the top washer at the size you want.
+5. Going down: thread back down through the top washer, each book in reverse order, and the bottom washer.
+6. Tie a double knot under the bottom washer and trim the ends. The washers stop the knot pulling through and protect the ribbon at the top slot.
+7. Twist the books slightly so every front cover peeks out.
 
 ## Single hanging book
 
