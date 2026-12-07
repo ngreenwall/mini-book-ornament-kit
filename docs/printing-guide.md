@@ -6,9 +6,10 @@ This guide covers everything from 3D printing the books to hanging the finished 
 
 - **A 3D printer.** These were designed and tested on a Bambu Lab P1S. Any printer that handles small PLA parts well should work.
 - **PLA filament in white or cream.** The page edges show, so a paper color looks right.
-- **Sticker paper.** Thin matte or gloss full-sheet sticker paper, US Letter. Match it to your printer: inkjet paper for inkjet printers, laser paper for laser printers.
+- **Sticker sheets.** Printable vinyl or thin matte or gloss sticker paper, full sheet, US Letter. Match it to your printer: inkjet paper for inkjet printers, laser paper for laser printers.
 - **Ribbon.** 1/4 in (6.35 mm) satin ribbon. Thicker ribbon such as grosgrain or velvet needs the bigger washer setting (see below).
-- **A craft knife and metal ruler**, or a paper trimmer, for cutting the wraps.
+- **An X-Acto or craft knife and a metal ruler**, or a paper trimmer, for cutting the wraps.
+- **A large-eye needle** that your ribbon fits through, for threading the stack.
 
 ## 1. Pick your models
 
@@ -56,15 +57,16 @@ Each wrap is one strip: back cover, spine, front cover, left to right. The top o
 1. Cut on the thin outline around each wrap. The small tick marks outside the art show the corners, the two folds and the ribbon slot centers.
 2. Peel the backing and line up the spine panel with the book's spine first, using the fold ticks as your guide.
 3. Smooth the sticker around onto the front and back covers.
-4. Poke through the ribbon slot from the inside with a craft knife, then trim the opening.
+4. On stack books, cut a slit through the sticker over the ribbon slot with an X-Acto knife, on both the front and back covers. The slot sits in the center of each cover.
 
 ## 5. Assemble the stack
 
 1. Cut the ribbon. Length = 2 x (hanging drop + 2.25 + 2) + 3 inches. The drop is how far below the branch you want the stack to sit.
 2. Fold the ribbon in half. The fold becomes the hanging loop.
-3. Thread both strands down through a washer, then through each book's slot, front cover up and spines facing the same way.
-4. Thread both strands through a second washer under the bottom book, then knot them. The washers stop the knot pulling through and protect the ribbon at the top.
-5. Twist the books slightly so every front cover peeks out.
+3. Thread the ribbon through the eye of a large needle. The needle makes it easy to push through the slits.
+4. Thread both strands down through a washer, then through each book's slot, front cover up and spines facing the same way.
+5. Thread both strands through a second washer under the bottom book, then knot them. The washers stop the knot pulling through and protect the ribbon at the top.
+6. Twist the books slightly so every front cover peeks out.
 
 ## Single hanging book
 
