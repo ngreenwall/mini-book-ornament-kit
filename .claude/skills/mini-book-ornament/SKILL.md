@@ -18,7 +18,7 @@ The maker prints mini books on a 3D printer (designed and tested on a Bambu Lab 
 ## Folder layout (this repo)
 - CLAUDE.md (start here), .claude/skills/ (this skill and the two printing skills), .venv (Python venv for the scripts, made by setup.sh)
 - cover-art/: print sheets book-wraps-set1.pdf, set2... (sheets.txt lists the books and size of each set; a set marked locked is never rebuilt), sheet-backups/ (old versions of set PDFs), cover-art-base/ (original images), panels/ (finished NAME_front, NAME_spine, NAME_back .png; example_* is a sample book), scripts/ (the Python helpers)
-- models/: stacked/ (stack books and ribbon washer STLs), hanging/ (hanging book STLs), source/ (mini_book.scad, ribbon_washer.scad, make_models.sh)
+- models/: stacked/ (stack books and ribbon washer STLs), hanging/ (hanging book STLs), source/ (mini_book.scad, ribbon_washer.scad, make_models.sh, make_3mf.py), mini-book-ornament.3mf (Bambu Studio project)
 - templates/: guide PNGs for designing panels by hand and blank wrap sheets (rebuilt by scripts/make_templates.py)
 Save finished panels to panels/ so a sheet can be rebuilt later without redoing the image work.
 Write results next to their kind: PDFs in cover-art, models in models. Never overwrite earlier STLs; export new versions under new names and say which to print and which old files are safe to delete.
@@ -29,6 +29,12 @@ Write results next to their kind: PDFs in cover-art, models in models. Never ove
 - Spine: a flat, full-height wall, flush with the covers, so the spine sticker sits correctly. Do NOT inset, taper or remove the spine face. A wedge on the spine wall's inner face (module spine_chamfer) bevels the head and tail recess against the wall at the same slope as the cover flares. It is a vertical extrusion, so it needs no support.
 - Tried and rejected: removing the spine wall, a full 1 mm spine inset, and a shallow 0.4 mm spine inset. The spine stays flat so the sticker fits.
 - Print the thin version first as the test for any model change.
+- The Bambu Studio project models/mini-book-ornament.3mf does not update itself. After exporting new STLs, run `python3 models/source/make_3mf.py TAG` with the same tag, then have the user open it, check the plates, Slice all and save.
+
+## Printing and wrapping (tested)
+- Filament: Bambu PLA Matte, Bone White (11103) for books, Charcoal (11101) for washers. Textured PEI plate.
+- Cover sheets: full-sheet printable vinyl on an inkjet, quality high, paper type glossy photo, 100% scale.
+- Cut with a sharp craft knife and metal ruler. Peel a bit of backing, align on the front cover, then work around over the spine to the back. Smooth through a piece of paper, since fingers can rub off the ink.
 
 ## Ribbon and washer
 - Both ribbon strands pass flat through the slot, long axis parallel to the spine. The hanger loop sits above the top book and the knot sits under the bottom book. Cut length is 2 x (drop + 2.25 + 2 tail) + 3 in, all in inches.

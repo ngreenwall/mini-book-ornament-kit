@@ -13,7 +13,7 @@
 - If there is no .venv (for example in Cowork or a cloud chat), `pip install -r requirements.txt` and use python3.
 
 ## Folders
-- models/stacked/ (mini-book-stacked-regular, -thin, ribbon-washer), models/hanging/ (mini-book-hanging-regular, -thin), models/source/ (mini_book.scad, ribbon_washer.scad, make_models.sh). All books use the 55 degree taper. Never overwrite STLs; `models/source/make_models.sh TAG` exports new files with -TAG added.
+- models/stacked/ (mini-book-stacked-regular, -thin, ribbon-washer), models/hanging/ (mini-book-hanging-regular, -thin), models/source/ (mini_book.scad, ribbon_washer.scad, make_models.sh, make_3mf.py). models/mini-book-ornament.3mf is the Bambu Studio project: after new STLs, rebuild it with `python3 models/source/make_3mf.py TAG`. All books use the 55 degree taper. Never overwrite STLs; `models/source/make_models.sh TAG` exports new files with -TAG added.
 - cover-art/: cover-art-base/ (the user's scans and photos), panels/ (finished NAME_front, NAME_spine, NAME_back PNGs; example_* is a sample book), scripts/, print sheets book-wraps-setN.pdf, sheets.txt.
 - templates/: panel guide PNGs and blank wrap sheets, rebuilt by scripts/make_templates.py.
 

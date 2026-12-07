@@ -18,6 +18,7 @@
 |---|---|---|
 | **Stacked books (STL)** | [`models/stacked/`](models/stacked) | Regular and thin books for the stack, plus the ribbon washer |
 | **Hanging books (STL)** | [`models/hanging/`](models/hanging) | Regular and thin single hanging books |
+| **Bambu Studio project** | [`models/mini-book-ornament.3mf`](models/mini-book-ornament.3mf) | All parts on three plates, set up for a P1S |
 | **Model source** | [`models/source/`](models/source) | Change sizes in OpenSCAD and export new STLs |
 | **Printing guide** | [`docs/printing-guide.md`](docs/printing-guide.md) | Print settings, cutting, wrapping, assembling the stack |
 | **Cover guide** | [`docs/cover-guide.md`](docs/cover-guide.md) | Three ways to make covers, sizes, tips |
