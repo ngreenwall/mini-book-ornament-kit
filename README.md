@@ -16,7 +16,8 @@ A coworker of mine made a stacked ornament out of matchbox books, and she inspir
 </p>
 
 > **Just want to print?** Grab the files from [`models/stacked/`](models/stacked) or [`models/hanging/`](models/hanging) and follow the [printing guide](docs/printing-guide.md).
-<!-- MakerWorld link goes here once the model is posted -->
+>
+> **On MakerWorld:** [Mini Book Ornament Kit: Stacked or Hanging](https://makerworld.com/en/models/3774649-mini-book-ornament-kit-stacked-or-hanging)
 
 ## What you need
 
