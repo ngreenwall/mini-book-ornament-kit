@@ -22,7 +22,7 @@ A coworker of mine made a stacked ornament out of matchbox books, and she inspir
 ## What you need
 
 - A 3D printer and white or cream PLA (black or charcoal for the washers)
-- 1/4 in polyester ribbon
+- 1/4 in ribbon
 - Full-sheet printable sticker paper, US Letter, and a printer for it
 - A craft knife and metal ruler
 - A large-eye needle, for the stacked version

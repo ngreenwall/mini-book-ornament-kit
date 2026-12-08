@@ -21,7 +21,7 @@ taper_h    = 0.70; // height of the flare from the pages out to each cover. Remo
                    // Set to 0 for the old straight step.
 
 // ---- Ribbon slot ----
-// 1/4 in (6.35 mm) polyester ribbon, looped with both ends down = 2 layers through the stack.
+// 1/4 in (6.35 mm) ribbon, looped with both ends down = 2 layers through the stack.
 ribbon_w   = 0.25 * 25.4;       // 6.35 mm
 slot_len   = ribbon_w + 1.15;   // 7.5 mm, ribbon width + clearance
 slot_wid   = 2.5;               // 2 layers of ribbon plus clearance. Print holes run small,
