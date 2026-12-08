@@ -2,6 +2,10 @@
 
 3D-printed mini books wrapped in printed sticker-paper covers. Stack six on a ribbon for a Christmas ornament, or hang one on its own.
 
+They make a great gift for book lovers, teachers, librarians and book clubs. Wrap them in covers of their favorite reads, or design your own.
+
+A coworker of mine made a stacked ornament out of matchbox books, and she inspired me to take it a step further with 3D-printed books, printable sticker covers and a single hanging version.
+
 <p align="center">
   <img src="photos/both-styles.jpg" width="380" alt="Stack of six mini books on a black ribbon, surrounded by single hanging books">
   <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with a ribbon loop and washer on top, next to a quarter for scale">
@@ -13,6 +17,16 @@
 
 > **Just want to print?** Grab the files from [`models/stacked/`](models/stacked) or [`models/hanging/`](models/hanging) and follow the [printing guide](docs/printing-guide.md).
 <!-- MakerWorld link goes here once the model is posted -->
+
+## What you need
+
+- A 3D printer and white or cream PLA (black or charcoal for the washers)
+- 1/4 in ribbon
+- Full-sheet printable sticker paper, US Letter, and a printer for it
+- A craft knife and metal ruler
+- A large-eye needle, for the stacked version
+
+Exact products and settings are in the [printing guide](docs/printing-guide.md).
 
 ## What's in here
 
