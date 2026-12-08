@@ -41,6 +41,7 @@ Exact products and settings are in the [printing guide](docs/printing-guide.md).
 
 | I want to... | Go here |
 |---|---|
+| Print the 3D models from MakerWorld | [MakerWorld page](https://makerworld.com/en/models/3774649-mini-book-ornament-kit-stacked-or-hanging) |
 | Print and assemble | [Printing guide](docs/printing-guide.md) |
 | Make covers | [Cover guide](docs/cover-guide.md) |
 | Have Claude make covers | [Claude setup](docs/claude-setup.md) |
