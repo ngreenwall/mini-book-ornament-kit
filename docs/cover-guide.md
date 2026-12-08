@@ -8,7 +8,13 @@ There are three ways to make covers, from easiest to most powerful.
 | B. Design in any app | Canva, Figma, Photoshop, Procreate... | Your own original designs |
 | C. Ask Claude | Claude Code or Cowork, plus this repo | Real book covers from scans or photos |
 
-## Sizes at a glance
+## A. Draw by hand
+
+Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf) or [`blank-wraps-thin.pdf`](../templates/blank-wraps-thin.pdf) on sticker paper at 100% scale. Each sheet has 6 blank wraps with the folds dashed and the ribbon slot outlined. Draw, then follow [Cut and wrap](printing-guide.md#4-cut-and-wrap), including the ribbon slits on stack books.
+
+## B. Design in any app
+
+### Sizes
 
 | Part | Finished size | With bleed |
 |---|---|---|
@@ -18,12 +24,6 @@ There are three ways to make covers, from easiest to most powerful.
 | Full wrap, regular | 3.375 x 2.25 in | |
 
 **Bleed** is 0.6 mm of extra art past the cut line, so a slightly off cut never leaves a white edge. Keep text at least 1.5 mm inside the cut line.
-
-## A. Draw by hand
-
-Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf) or [`blank-wraps-thin.pdf`](../templates/blank-wraps-thin.pdf) on sticker paper at 100% scale. Each sheet has 6 blank wraps with the folds dashed and the ribbon slot outlined. Draw, then follow [Cut and wrap](printing-guide.md#4-cut-and-wrap), including the ribbon slits on stack books.
-
-## B. Design in any app
 
 1. Start from the guide images in [`templates/`](../templates):
    - `guide-front.png` and `guide-back.png`: 1592 x 2400 px
@@ -37,7 +37,7 @@ Print [`templates/blank-wraps-regular.pdf`](../templates/blank-wraps-regular.pdf
    - Rounded box = where the ribbon slot goes on stack books. Keep important art away from it.
 3. Hide the guide and export each panel as PNG at the same pixel size.
 4. Name them `NAME_front.png`, `NAME_spine.png` and `NAME_back.png`, where NAME is a short word with no spaces, such as `gatsby`. Put them in `cover-art/panels/`.
-5. Build the print sheet. You can ask Claude, or run it yourself after setup (see the README):
+5. Build the print sheet. You can ask Claude, or run it yourself after [setup](claude-setup.md):
 
 ```bash
 cd cover-art/scripts

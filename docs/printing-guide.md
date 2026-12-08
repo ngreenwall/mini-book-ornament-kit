@@ -6,12 +6,15 @@ This guide covers everything from 3D printing the books to hanging the finished 
 
 - **A 3D printer.** These were designed and tested on a Bambu Lab P1S. Any printer that handles small PLA parts well should work.
 - **PLA filament in white or cream.** The page edges show, so a paper color looks right.
-  What I used: Bambu PLA Matte Bone White (11103) for the books, Bambu PLA Matte Charcoal (11101) for the washers.
-- **Sticker sheets.** Printable vinyl or thin matte or gloss sticker paper, full sheet, US Letter. Match it to your printer: inkjet paper for inkjet printers, laser paper for laser printers.
-- **What I used.** [This printable vinyl sticker paper](https://www.amazon.com/dp/B07T83CSCG) on an Epson ET-3950 inkjet, with quality set to high and paper type set to glossy photo.
+- **Sticker sheets.** Printable vinyl or thin matte or gloss sticker paper, full sheet, US Letter. Match it to your printer: inkjet or laser.
 - **Ribbon.** 1/4 in (6.35 mm) ribbon. Thick ribbon such as velvet or heavy grosgrain needs the bigger washer setting (see below).
 - **An X-Acto or craft knife and a metal ruler**, or a paper trimmer, for cutting the wraps.
 - **A large-eye needle** that your ribbon fits through, for threading the stack.
+
+> **What I used**
+> - Filament: Bambu PLA Matte, Bone White (11103) for books, Charcoal (11101) for washers
+> - [Printable vinyl sticker paper](https://www.amazon.com/dp/B07T83CSCG)
+> - Epson ET-3950 inkjet, quality high, paper type glossy photo
 
 ## 1. Pick your models
 
@@ -44,6 +47,8 @@ A stack of 6 regular books is about 2.25 in tall. Each book is 2.25 x 1.5 in.
 
 ## 2. Print settings
 
+**On a Bambu P1S?** Open [`models/mini-book-ornament.3mf`](../models/mini-book-ornament.3mf) in Bambu Studio. All parts and settings are ready on three plates (Textured PEI). Otherwise, use these:
+
 | Setting | Value | Why |
 |---|---|---|
 | Orientation | Flat, bottom cover on the plate | The files are already oriented this way |
@@ -73,7 +78,7 @@ Each wrap is one strip: back cover, spine, front cover, left to right. The top o
 
 ## 5. Assemble the stack
 
-1. Cut the ribbon. Length = 2 x (hanging drop + 2.25 + 2) + 3 inches. The drop is how far above the stack you want the loop to reach.
+1. Cut about 1 yard of ribbon. Cut more if you want a long hanging loop.
 2. Thread one end of the ribbon through the eye of a large needle. The needle makes it easy to push through the slits.
 3. Going up: thread through the bottom washer, then up through the bottom book. Keep going up through each book, front covers up and spines facing the same way. Finish by going through the top washer.
 4. Make the hanging loop above the top washer at the size you want.
