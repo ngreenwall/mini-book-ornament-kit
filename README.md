@@ -4,8 +4,6 @@
 
 They make a great gift for book lovers, teachers, librarians and book clubs. Wrap them in covers of their favorite reads, or design your own.
 
-A coworker of mine made a stacked ornament out of matchbox books, and she inspired me to take it a step further with 3D-printed books, printable sticker covers and a single hanging version.
-
 <p align="center">
   <img src="photos/both-styles.jpg" width="380" alt="Stack of six mini books on a black ribbon, surrounded by single hanging books">
   <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with a ribbon loop and washer on top, next to a quarter for scale">
