@@ -81,7 +81,7 @@ Each wrap is one strip: back cover, spine, front cover, left to right. The top o
 6. Tie a double knot under the bottom washer and trim the ends. The washers stop the knot pulling through and protect the ribbon at the top slot.
 7. Twist the books slightly so every front cover peeks out, or keep them square to show the spines.
 
-<img src="../photos/stacked-spines.jpg" width="360" alt="Finished stack: loop on top, double knot and trimmed ends below the bottom washer">
+<img src="../photos/stacked-ornament.jpg" width="360" alt="Finished stack: loop on top and trimmed ribbon ends below the bottom washer">
 
 ## Single hanging book
 
@@ -90,6 +90,8 @@ The hanger books have no center slot. A pocket is cut into the top edge with a b
 1. Thread the ribbon down into one side of the pocket, under the bar and out the other side.
 2. Knot the two ends above the book to make the loop.
 3. The book hangs upright with the front cover facing out. Its wrap needs no slot cut.
+
+<img src="../photos/hanging-ornaments.jpg" width="500" alt="Six finished hanging books with ribbon loops">
 
 ## Changing the models
 

@@ -3,11 +3,13 @@
 3D-printed mini books wrapped in printed sticker-paper covers. Stack six on a ribbon for a Christmas ornament, or hang one on its own.
 
 <p align="center">
-  <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with printed covers on a black ribbon, washer on top">
-  <img src="photos/stacked-spines.jpg" width="380" alt="Spines of the six-book stack, ribbon loop on top and knot below">
+  <img src="photos/both-styles.jpg" width="380" alt="Stack of six mini books on a black ribbon, surrounded by single hanging books">
+  <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with a ribbon loop and washer on top, next to a quarter for scale">
 </p>
 
-<!-- PHOTO TODO: single hanging book with cover and ribbon -->
+<p align="center">
+  <img src="photos/hanging-ornaments.jpg" width="770" alt="Six single hanging book ornaments with ribbon loops, next to a quarter for scale">
+</p>
 
 > **Just want to print?** Grab the files from [`models/stacked/`](models/stacked) or [`models/hanging/`](models/hanging) and follow the [printing guide](docs/printing-guide.md).
 <!-- MakerWorld link goes here once the model is posted -->
