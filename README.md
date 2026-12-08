@@ -1,13 +1,10 @@
+![Mini Book Ornament Kit: 3D models, printable covers and Claude skills, with a stack of six mini book ornaments](photos/social-card.jpg)
+
 # Mini Book Ornament Kit
 
 3D-printed mini books wrapped in printed sticker-paper covers. Stack six on a ribbon for a Christmas ornament, or hang one on its own.
 
 They make a great gift for book lovers, teachers, librarians and book clubs. Wrap them in covers of their favorite reads, or design your own.
-
-<p align="center">
-  <img src="photos/both-styles.jpg" width="380" alt="Stack of six mini books on a black ribbon, surrounded by single hanging books">
-  <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with a ribbon loop and washer on top, next to a quarter for scale">
-</p>
 
 <p align="center">
   <img src="photos/hanging-ornaments.jpg" width="770" alt="Six single hanging book ornaments with ribbon loops, next to a quarter for scale">
@@ -52,6 +49,8 @@ Exact products and settings are in the [printing guide](docs/printing-guide.md).
 
 2. **Make covers.** Each book gets one wrap (back, spine, front) on sticker paper. Six wraps fit on a Letter page.
 3. **Wrap and stack.** Cut, stick, thread onto a ribbon with a washer at each end.
+
+   <img src="photos/stacked-ornament.jpg" width="380" alt="Stack of six mini books with a ribbon loop and washer on top, next to a quarter for scale">
 
 You can make covers three ways ([cover guide](docs/cover-guide.md)):
 
