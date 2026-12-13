@@ -19,7 +19,7 @@
 
 ## Print sheets
 - Sets of up to 6 wraps on one Letter page. One book size per set: regular = 3/8 in spine, thin = 1/4 in.
-- New cover: save its panels, then `sheets.py add NAME` (add --thin for 1/4 in books). `sheets.py list` shows the sets.
+- New cover: save its panels, then `sheets.py add NAME` (add --thin for 1/4 in books). `sheets.py list` shows the sets. `sheets.py print 3 4` joins sets into one PDF to print in one go.
 - Fill sets to 6 before starting a new one (saves paper).
 
 ## New cover, in order

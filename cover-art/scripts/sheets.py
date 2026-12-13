@@ -11,6 +11,8 @@ panels were saved, so it cannot be rebuilt from panels/ (leave it alone).
   python3 sheets.py add NAME [--thin]    put NAME (panels/NAME_*.png) in the first open set
                                          of that size, or start a new set, then rebuild it
   python3 sheets.py build N              rebuild book-wraps-setN.pdf from the list
+  python3 sheets.py print N M ...        join set PDFs into one file to print in one go,
+                                         book-wraps-setN-M.pdf (each page keeps one book size)
 
 Before a PDF is replaced, the old one is copied to cover-art/sheet-backups/.
 """
@@ -75,6 +77,7 @@ def main():
     sub.add_parser('list')
     p = sub.add_parser('add'); p.add_argument('name'); p.add_argument('--thin', action='store_true')
     p = sub.add_parser('build'); p.add_argument('n', type=int)
+    p = sub.add_parser('print'); p.add_argument('n', type=int, nargs='+')
     a = ap.parse_args()
     sets = load()
 
@@ -84,6 +87,21 @@ def main():
             print(f"set{s['n']}  {s['size']:7s} {len(s['books'])}/{MAX}"
                   f"{'  locked' if s['locked'] else ''}  {' '.join(s['books'])}"
                   f"{'' if s['locked'] or free <= 0 else f'  ({free} free)'}")
+        return
+
+    if a.cmd == 'print':
+        import pymupdf
+        known = {s['n']: s for s in sets}
+        out = pymupdf.open()
+        for n in a.n:
+            if not os.path.exists(pdf(n)):
+                sys.exit(f'no {pdf(n)}; run build {n} first')
+            out.insert_pdf(pymupdf.open(pdf(n)))
+            s = known.get(n)
+            print(f"set{n}: {s['size'] if s else '?'}, {len(s['books']) if s else '?'} wrap(s)")
+        dest = os.path.join(ART, 'book-wraps-set' + '-'.join(map(str, a.n)) + '.pdf')
+        out.save(dest)
+        print(f'wrote {dest} ({out.page_count} pages). Print at 100% / Actual size.')
         return
 
     if a.cmd == 'build':

@@ -47,6 +47,14 @@ cd cover-art/scripts
 
 What it does and why: `sheets.py` adds your book to the first print sheet with a free slot, up to 6 per page, so you don't waste sticker paper. It writes `cover-art/book-wraps-set1.pdf` (then set2, set3...) and keeps a backup of the previous version in `cover-art/sheet-backups/`. Run `sheets.py list` to see what's on each sheet.
 
+To print several sheets at once, for example a thin sheet and a regular sheet:
+
+```bash
+../../.venv/bin/python sheets.py print 3 4
+```
+
+What it does and why: it joins `book-wraps-set3.pdf` and `book-wraps-set4.pdf` into one file, `book-wraps-set3-4.pdf`, so you send one print job. Each page still holds only one book size, because thin and regular wraps have different spine widths.
+
 The spine text should read top to bottom, as on a real book on a shelf. If your spine image is wider than it is tall, the script rotates it for you.
 
 ## C. Ask Claude
