@@ -4,12 +4,15 @@
 The list of sets lives in cover-art/sheets.txt, one line per set:
     set1 regular locked: eye got aa cot notw wm
     set2 regular: sun evelyn prydain
-size is regular (3/8 in spine) or thin (1/4 in). 'locked' means the PDF was made before
-panels were saved, so it cannot be rebuilt from panels/ (leave it alone).
+size is regular (3/8 in spine) or thin (1/4 in). 'locked' means leave the set alone:
+it has been printed, or its PDF was made before panels were saved. add skips locked sets
+and build refuses them.
 
   python3 sheets.py list                 show sets and free slots
   python3 sheets.py add NAME [--thin]    put NAME (panels/NAME_*.png) in the first open set
                                          of that size, or start a new set, then rebuild it
+  python3 sheets.py add NAME --new       start a new set for NAME (its own sheet)
+  python3 sheets.py lock N               mark set N locked (do this once it is printed)
   python3 sheets.py build N              rebuild book-wraps-setN.pdf from the list
   python3 sheets.py print N M ...        join set PDFs into one file to print in one go,
                                          book-wraps-setN-M.pdf (each page keeps one book size)
@@ -48,7 +51,7 @@ def load():
 def save(sets):
     with open(LIST, 'w') as f:
         f.write('# Print sheets: cover-art/book-wraps-setN.pdf, up to 6 wraps each.\n'
-                '# setN size [locked]: book names (panels/NAME_front.png etc.)\n'
+                '# setN size [locked]: book names (panels/NAME_front.png etc.). locked = printed or no saved panels\n'
                 '# Edit with sheets.py add / build, or by hand.\n')
         for s in sets:
             f.write(f"set{s['n']} {s['size']}{' locked' if s['locked'] else ''}: {' '.join(s['books'])}\n")
@@ -60,7 +63,7 @@ def pdf(n):
 
 def build(s):
     if s['locked']:
-        sys.exit(f"set{s['n']} is locked (no saved panels); not rebuilding")
+        sys.exit(f"set{s['n']} is locked (printed or no saved panels); not rebuilding")
     out = pdf(s['n'])
     if os.path.exists(out):
         bdir = os.path.join(ART, 'sheet-backups'); os.makedirs(bdir, exist_ok=True)
@@ -76,6 +79,8 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('list')
     p = sub.add_parser('add'); p.add_argument('name'); p.add_argument('--thin', action='store_true')
+    p.add_argument('--new', action='store_true', help='start a new set instead of filling an open one')
+    p = sub.add_parser('lock'); p.add_argument('n', type=int)
     p = sub.add_parser('build'); p.add_argument('n', type=int)
     p = sub.add_parser('print'); p.add_argument('n', type=int, nargs='+')
     a = ap.parse_args()
@@ -104,6 +109,11 @@ def main():
         print(f'wrote {dest} ({out.page_count} pages). Print at 100% / Actual size.')
         return
 
+    if a.cmd == 'lock':
+        s = next((s for s in sets if s['n'] == a.n), None) or sys.exit(f'no set{a.n} in sheets.txt')
+        s['locked'] = True; save(sets)
+        print(f"set{a.n} locked: add will skip it and build will refuse it"); return
+
     if a.cmd == 'build':
         s = next((s for s in sets if s['n'] == a.n), None) or sys.exit(f'no set{a.n} in sheets.txt')
         build(s); return
@@ -116,7 +126,8 @@ def main():
         sys.exit(1)
     if any(a.name in s['books'] for s in sets):
         sys.exit(f'{a.name} is already in a set; use build N to rebuild it')
-    s = next((s for s in sets if s['size'] == size and not s['locked'] and len(s['books']) < MAX), None)
+    s = None if a.new else next((s for s in sets if s['size'] == size and not s['locked']
+                                 and len(s['books']) < MAX), None)
     if s is None:
         s = {'n': max([x['n'] for x in sets], default=0) + 1, 'size': size, 'locked': False, 'books': []}
         sets.append(s)

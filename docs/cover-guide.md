@@ -47,6 +47,15 @@ cd cover-art/scripts
 
 What it does and why: `sheets.py` adds your book to the first print sheet with a free slot, up to 6 per page, so you don't waste sticker paper. It writes `cover-art/book-wraps-set1.pdf` (then set2, set3...) and keeps a backup of the previous version in `cover-art/sheet-backups/`. Run `sheets.py list` to see what's on each sheet.
 
+Making just one or two covers at a time? Give the book its own sheet, and lock a sheet once you've printed it:
+
+```bash
+../../.venv/bin/python sheets.py add gatsby --new   # start a new sheet for this book
+../../.venv/bin/python sheets.py lock 5             # sheet 5 is printed: don't add to it
+```
+
+What it does and why: `--new` starts a fresh sheet instead of waiting to fill one up. `lock` marks a sheet as printed, so later books never land on a sheet you've already used.
+
 To print several sheets at once, for example a thin sheet and a regular sheet:
 
 ```bash
@@ -79,5 +88,6 @@ Good inputs make good covers:
 - **Resolution.** Scans should be at least 1000 px tall for the cover. Low-res images print soft, and Claude will warn you.
 - **One kind of source for all three panels.** A clean digital front next to a photographed back won't match in color.
 - **Spine photos at least 150 px wide.**
+- **Line-art plates work too.** Some special editions publish the stamped or debossed cover art as a line drawing. Claude can recolor it to the cloth color with a pressed-in look (`recolor_plate.py`).
 
 Book cover art belongs to its publisher and artist. Covers made this way are for your own ornaments, not for sale.

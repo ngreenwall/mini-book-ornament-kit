@@ -66,6 +66,8 @@ A stack of 6 regular books is about 2.25 in tall. Each book is 2.25 x 1.5 in.
 2. Print at **100% / Actual size**. Never use "Fit to page." The sheet has a 50 mm check line at the bottom: measure it.
 3. Let the ink dry for a few minutes before cutting.
 
+**Colors often print darker on vinyl than they look on screen,** especially solid backgrounds. When the color matters, print one wrap first and compare it to the real book. If it's too dark, ask Claude to lighten the background and reprint.
+
 ## 4. Cut and wrap
 
 Each wrap is one strip: back cover, spine, front cover, left to right. The top of the strip is the top of the book.

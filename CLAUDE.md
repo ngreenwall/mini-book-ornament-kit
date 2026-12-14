@@ -20,11 +20,12 @@
 ## Print sheets
 - Sets of up to 6 wraps on one Letter page. One book size per set: regular = 3/8 in spine, thin = 1/4 in.
 - New cover: save its panels, then `sheets.py add NAME` (add --thin for 1/4 in books). `sheets.py list` shows the sets. `sheets.py print 3 4` joins sets into one PDF to print in one go.
-- Fill sets to 6 before starting a new one (saves paper).
+- Fill sets to 6 to save paper, or give a cover its own sheet with `sheets.py add NAME --new` when printing a few at a time. Ask the user which.
+- Once a set is printed, `sheets.py lock N` so new covers skip it.
 
 ## New cover, in order
 1. Confirm book size (regular or thin) and the layout read from the scan.
-2. Save the scan to cover-art-base/ (stitch.py if in pieces), deskew.py, ruler.py on each fold, split_jacket.py. The skill has a which-tool table for photos, digital flats and separate panel scans.
+2. Save the scan to cover-art-base/ (stitch.py if in pieces), deskew.py, ruler.py on each fold, split_jacket.py. The skill has a which-tool table for photos, digital flats, separate panel scans and line-art plates (recolor_plate.py).
 3. Fix spine and back (flat_panel.py) and edge text (safe_margin.py or squeeze_edge.py).
 4. preview.py NAME and open its three images. preflight.py --books NAME and open preflight_sheet.png, preflight_sheet_edges.png and preflight_sheet_seams.png.
 5. sheets.py add NAME, then render_pdf.py on the set PDF and look at the _folds.png.
