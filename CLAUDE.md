@@ -25,7 +25,7 @@
 
 ## New cover, in order
 1. Confirm book size (regular or thin) and the layout read from the scan.
-2. Save the scan to cover-art-base/ (stitch.py if in pieces), deskew.py, ruler.py on each fold, split_jacket.py. The skill has a which-tool table for photos, digital flats, separate panel scans, line-art plates (recolor_plate.py), glare on photos (patch_from_ref.py, match_panels.py) and wood grain or other one-way texture (stretch_edges.py).
+2. Save the scan to cover-art-base/ (stitch.py if in pieces), deskew.py, ruler.py on each fold, split_jacket.py. The skill has a which-tool table for photos, digital flats, separate panel scans, line-art plates (recolor_plate.py), glare on photos (patch_from_ref.py, match_panels.py) wood grain or other one-way texture (stretch_edges.py), flat black backgrounds that differ across photos (even_bg.py) and bands that must line up across the folds (row_remap.py).
 3. Fix spine and back (flat_panel.py) and edge text (safe_margin.py or squeeze_edge.py).
 4. preview.py NAME and open its three images. preflight.py --books NAME and open preflight_sheet.png, preflight_sheet_edges.png and preflight_sheet_seams.png.
 5. sheets.py add NAME, then render_pdf.py on the set PDF and look at the _folds.png.
