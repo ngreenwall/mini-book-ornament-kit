@@ -6,7 +6,7 @@ There are three ways to make covers, from easiest to most powerful.
 |---|---|---|
 | A. Draw by hand | A printer and pens | Kids, quick gifts |
 | B. Design in any app | Canva, Figma, Photoshop, Procreate... | Your own original designs |
-| C. Ask Claude | Claude Code or Cowork, plus this repo | Real book covers from scans or photos |
+| C. Ask Claude | Claude Code, plus this repo | Real book covers from scans or photos |
 
 ## A. Draw by hand
 

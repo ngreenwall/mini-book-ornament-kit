@@ -10,7 +10,7 @@
 ## Setup
 - Run `./setup.sh` once. It makes the Python venv at .venv and installs requirements.txt.
 - Run scripts in place: `cd cover-art/scripts && ../../.venv/bin/python SCRIPT.py ...`. Keep them together; preflight.py and make_templates.py import make_wrap_sheet.
-- If there is no .venv (for example in Cowork or a cloud chat), `pip install -r requirements.txt` and use python3.
+- If there is no .venv (for example in a cloud session), `pip install -r requirements.txt` and use python3.
 
 ## Folders
 - models/stacked/ (mini-book-stacked-regular, -thin, ribbon-washer), models/hanging/ (mini-book-hanging-regular, -thin), models/source/ (mini_book.scad, ribbon_washer.scad, make_models.sh, make_3mf.py). models/mini-book-ornament.3mf is the Bambu Studio project: after new STLs, rebuild it with `python3 models/source/make_3mf.py TAG`. All books use the 55 degree taper. Never overwrite STLs; `models/source/make_models.sh TAG` exports new files with -TAG added.

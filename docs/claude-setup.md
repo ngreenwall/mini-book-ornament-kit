@@ -10,7 +10,7 @@ This kit includes three **skills**: instruction files that teach Claude how to t
 
 The two printing skills are written for a Bambu Lab P1S but apply to most printers.
 
-## Option 1: Claude Code (recommended)
+## Set up Claude Code
 
 Claude Code is Anthropic's coding assistant that runs in your terminal or the Claude desktop app. It can run the scripts directly on your computer. [Install Claude Code](https://docs.claude.com/en/docs/claude-code/overview) if you don't have it.
 
@@ -56,17 +56,3 @@ Put the example book on a print sheet.
 ```
 
 Then make a real one: save a scan in `cover-art/cover-art-base/` and ask, for example, *"Make a mini book cover from cover-art-base/gatsby.jpg, regular size."*
-
-## Option 2: Cowork or the Claude app
-
-Cowork and the Claude desktop and web apps use skills you upload once to your account.
-
-1. Turn on code execution: **Settings > Capabilities > Code execution and file creation**. Skills need it to run the scripts.
-2. Download the three zips from [`cowork-skills/`](../cowork-skills):
-   - `mini-book-ornament.zip`
-   - `openscad-p1s-model.zip`
-   - `bambu-print-checklist.zip`
-3. Go to **Customize > Skills**, click **+**, choose **Create skill > Upload a skill**, and upload each zip.
-4. Download this repo (green **Code** button > **Download ZIP**) and unzip it.
-5. In Cowork, give Claude access to the unzipped folder. In a regular chat, upload the scripts and your scan instead.
-6. Ask for a cover as in Option 1. Claude installs the Python packages it needs the first time.
