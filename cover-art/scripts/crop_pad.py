@@ -134,6 +134,9 @@ def main():
                     help='plain rows next to each edge that --texture-fill learns from (stay short '
                          'of the frame line)')
     ap.add_argument('--seed', type=int, default=3)
+    ap.add_argument('--bright-cut', type=float, default=170,
+                    help='background pixels brighter than this are not used for the fill (default 170; '
+                         'use about 250 for cream or white paper, Ingrained back)')
     a = ap.parse_args()
     k = 'spine_thin' if a.kind == 'spine' and a.thin else a.kind
     ow, wmm = W[k], MM[k]
@@ -183,7 +186,7 @@ def main():
     # background = real pixels that are not art (close to the local median, not bright)
     L = img.mean(2)
     med = median_filter(np.where(real, L, np.nan_to_num(L)), size=31)
-    field = real & (np.abs(L - med) < 18) & (L < 170)
+    field = real & (np.abs(L - med) < 18) & (L < a.bright_cut)
     if a.field_rgb:                     # only pixels near the background color count (no plate edges)
         field &= np.sqrt(((img - a.field_rgb[:3]) ** 2).sum(-1)) < a.field_rgb[3]
     fill = None
