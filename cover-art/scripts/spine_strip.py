@@ -20,12 +20,21 @@ and went dark where the photo's light changed; this keeps the fill to the backgr
   width, padded 8 rows and eased).
 --bg-rgb R G B TOL: background color and tolerance. Default: the median of the strip's
   outer columns, TOL 45.
+--edge-fill: each side continues the strip's own edge colors, row by row (blurred along the
+  rows), instead of one background color. Use when the spine has several background zones
+  (Ranger's Apprentice: grey stone at the head, a dark band, blue art at the tail); one
+  color showed as grey bands beside the blue. Grain is matched to the photo, edges are
+  feathered 5 px. --edge-skip N ignores N photo rows at the head and tail when sampling
+  (the photo's edge light there tinted the tail fill pink; 15 worked).
 Fill: per-row median background color (smoothed) plus matched grain; the strip's edges are
 feathered where they are background. Writes panels/NAME_spine.png (split_jacket size).
 
 Hazardous Tales (thin):
   spine_strip.py ../cover-art-base/hazardous-tales-spine-2.png ht --thin --pxmm 35.2 \\
       --x0 10 --x1 152 --cy 1030 --lim 0:147,790:147,830:141,1070:141,1110:126 --adapt 134
+Ranger's Apprentice (thin, three background zones):
+  spine_strip.py ../cover-art-base/ranger-spine-matched.png rangers --thin --pxmm 59.5 \\
+      --x0 11 --x1 270 --cy 1710 --edge-fill --edge-skip 15
 """
 import argparse
 import os
@@ -50,6 +59,10 @@ def main():
     ap.add_argument('--adapt-tol', type=float, default=85,
                     help='how far from the background color the pale edge light may be (--adapt)')
     ap.add_argument('--bg-rgb', type=float, nargs=4, metavar=('R', 'G', 'B', 'TOL'))
+    ap.add_argument('--edge-fill', action='store_true',
+                    help='each side continues its own edge colors row by row (several background zones)')
+    ap.add_argument('--edge-skip', type=int, default=0,
+                    help='photo rows at head and tail not sampled for the fill (edge light)')
     ap.add_argument('--out-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'panels'))
     a = ap.parse_args()
     W = 261 if a.thin else 392
@@ -88,11 +101,28 @@ def main():
         m = core[y, X0:int(lim[y])]
         if m.sum() > 6:
             rows[y] = np.median(src[y, X0:int(lim[y])][m], axis=0)
-    for c in range(3):
-        ok = ~np.isnan(rows[:, c])
-        rows[:, c] = gaussian_filter1d(np.interp(ys, ys[ok], rows[ok, c]), 25)
+    def smooth_rows(r):
+        r = r.copy()
+        if a.edge_skip:
+            r[:a.edge_skip] = np.nan; r[nrow - a.edge_skip:] = np.nan
+        for c in range(3):
+            ok = ~np.isnan(r[:, c])
+            r[:, c] = gaussian_filter1d(np.interp(ys, ys[ok], r[ok, c]), 25)
+        return r
     srcy = np.clip(a.cy + (np.arange(H) + 0.5 - H / 2) / s, 0, nrow - 1)
-    canvas = np.repeat(np.stack([np.interp(srcy, ys, rows[:, c]) for c in range(3)], 1)[:, None, :], W, 1)
+    at = lambda r: np.stack([np.interp(srcy, ys, r[:, c]) for c in range(3)], 1)
+    sw0 = int(round((X1 - X0) * s)); x_off0 = (W - sw0) // 2
+    if a.edge_fill:
+        Lc = smooth_rows(np.median(src[:, X0 + 2:X0 + 10], 1))
+        Rc = smooth_rows(np.stack([np.median(src[y, int(lim[y]) - 10:int(lim[y]) - 2], 0) for y in range(nrow)]))
+        u = np.clip((np.arange(W) + 0.5 - x_off0) / max(sw0, 1), 0, 1)[None, :, None]
+        canvas = at(Lc)[:, None, :] * (1 - u) + at(Rc)[:, None, :] * u
+        edge = src[:, X0 + 2:X0 + 14]
+        grain = 0.45 * float((edge - gaussian_filter(edge, (3, 3, 0))).std())
+    else:
+        rows = smooth_rows(rows)
+        canvas = np.repeat(at(rows)[:, None, :], W, 1)
+        grain = 7.0
 
     # strip and its alpha (soft right limit, feathered edges over background)
     sw, sh = int(round((X1 - X0) * s)), int(round(nrow * s))
@@ -100,7 +130,9 @@ def main():
     cut_col = (np.interp((np.arange(sh) + 0.5) / s, ys, lim) - X0) * s
     alpha = np.clip((cut_col[:, None] - (np.arange(sw)[None, :] + 0.5)) / 3 + 0.5, 0, 1)
     is_bg = np.sqrt(((strip - bgc) ** 2).sum(-1)) < tol
-    f = 6
+    if a.edge_fill:
+        is_bg[:] = True          # fill continues the edge colors, so feather every edge
+    f = 5 if a.edge_fill else 6
     for k in range(f):
         t = (k + 1) / (f + 1)
         for idx in (k, sh - 1 - k):
@@ -113,7 +145,8 @@ def main():
     sl = slice(y0 - top, y1 - top)
     al = alpha[sl][..., None]
     canvas[y0:y1, x_off:x_off + sw] = al * strip[sl] + (1 - al) * canvas[y0:y1, x_off:x_off + sw]
-    noise = gaussian_filter(np.random.default_rng(3).normal(0, 1, (H, W)), 1.1) * 7
+    noise = gaussian_filter(np.random.default_rng(3).normal(0, 1, (H, W)), 1.1)
+    noise *= grain / noise.std() if a.edge_fill else grain
     fillmask = np.ones((H, W), np.float32)
     fillmask[y0:y1, x_off:x_off + sw] = 1 - alpha[sl]
     canvas += (noise * gaussian_filter(fillmask, 1.5))[..., None]

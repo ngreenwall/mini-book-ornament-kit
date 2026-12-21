@@ -15,6 +15,12 @@ board's top edge) and --rows becomes a column range. Use it when the vertical ed
 and a bottom edge (or left and right) once each: if they disagree by more than about 0.3
 degrees the photo has keystone (taken at an angle); rotate by their average and expect about
 half the difference to remain.
+
+--angle A: no edge to measure (a photo cropped inside the board edges, Ranger's Apprentice
+back). Read the tilt from a long text baseline instead: rows at its left and right end,
+A = atan(rise / run) in degrees, + when the line rises to the right (same sign this script
+prints). X0 X1 are not needed. --crop trims the rotation wedges off all four sides.
+  python3 deskew.py back.jpeg back-deskew.png --angle 0.39 --crop
 """
 import argparse
 import numpy as np
@@ -43,7 +49,9 @@ def edge_line(a, x0, x1, y0, y1, step=10):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('out')
-    ap.add_argument('x0', type=int); ap.add_argument('x1', type=int)
+    ap.add_argument('x0', type=int, nargs='?'); ap.add_argument('x1', type=int, nargs='?')
+    ap.add_argument('--angle', type=float, help='rotate by this tilt instead of measuring an edge')
+    ap.add_argument('--crop', action='store_true', help='trim the rotation wedges off every side')
     ap.add_argument('--rows', type=int, nargs=2, default=None)
     ap.add_argument('--horizontal', action='store_true', help='X0 X1 is a row range with a horizontal edge')
     a = ap.parse_args()
@@ -53,6 +61,21 @@ def main():
     view = (lambda x: x.transpose(1, 0, 2)) if a.horizontal else (lambda x: x)
     L = W if a.horizontal else H
     y0, y1 = a.rows or (int(L * 0.05), int(L * 0.95))
+    if a.angle is not None:
+        ang = a.angle
+        r = im.rotate(-ang, resample=Image.BICUBIC, expand=False,
+                      fillcolor=tuple(int(v) for v in np.median(arr.reshape(-1, 3), 0)))
+        t = abs(np.tan(np.radians(ang)))
+        cx, cy = int(np.ceil(t * H / 2)) + 2, int(np.ceil(t * W / 2)) + 2
+        if a.crop:
+            r = r.crop((cx, cy, W - cx, H - cy))
+        r.save(a.out)
+        print(f'rotated {ang:+.2f} deg' + (f', cropped {cx} px left/right and {cy} px top/bottom'
+                                           if a.crop else f'; wedges reach ~{cx} px (sides) and ~{cy} px (top/bottom)'),
+              f'-> {r.size[0]}x{r.size[1]}')
+        return
+    if a.x0 is None or a.x1 is None:
+        ap.error('give X0 X1 (an edge to measure) or --angle')
     k, b, inl = edge_line(view(arr), a.x0, a.x1, y0, y1)
     ang = np.degrees(np.arctan(k)) * (-1 if a.horizontal else 1)
     print(f'edge slope {k:+.5f} -> tilt {ang:+.2f} deg ({inl:.0%} rows on the line)')

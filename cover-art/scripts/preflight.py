@@ -147,9 +147,20 @@ def main():
     ap.add_argument('--books', nargs='+', help='book names, panels from make_wrap_sheet.PANELS')
     ap.add_argument('--measure', nargs='+', metavar='PATH KIND MODE [ROW0 ROW1]', help='kind=front|back, mode=light|dark')
     ap.add_argument('--sheet', default='preflight_sheet.png')
-    ap.add_argument('--spine-in', type=float, default=0.375, help='0.375 regular, 0.25 thin')
+    ap.add_argument('--spine-in', type=float, default=None,
+                    help='0.375 regular, 0.25 thin (default: read from the first spine panel shape)')
     a = ap.parse_args()
     global SW, RATIO_SPINE
+    if a.spine_in is None:
+        a.spine_in = 0.375
+        first = (a.book or [[None, None, None]])[0][2] if a.book else \
+            (m.panel_paths(a.books[:1])[1][0] if a.books else None)
+        if first:
+            w_, h_ = Image.open(first).size
+            r_ = min(w_, h_) / max(w_, h_)
+            a.spine_in = 0.25 if abs(r_ - 0.1088) < abs(r_ - 0.1632) else 0.375
+            print(f'spine size: {"thin 1/4" if a.spine_in == 0.25 else "regular 3/8"} in '
+                  f'(read from the spine panel; --spine-in overrides)')
     SW = a.spine_in * IN; RATIO_SPINE = SW / (PH + 2 * BLEED); m.set_spine(a.spine_in)
     if a.measure:
         p, k, md, *r = a.measure; measure(p, k, md, *[float(x) for x in r]); return

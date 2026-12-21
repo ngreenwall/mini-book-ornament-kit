@@ -86,7 +86,13 @@ Real dust jacket scans are messy, so the `mini-book-ornament` skill and its scri
 Good inputs make good covers:
 
 - **Resolution.** Scans should be at least 1000 px tall for the cover. Low-res images print soft, and Claude will warn you.
-- **One kind of source for all three panels.** A clean digital front next to a photographed back won't match in color.
+- **One kind of source for all three panels** is easiest. If the panels come out different (one darker, one more saturated), Claude can match them to the front with `match_panels.py`.
+- **Glossy covers and glare.** Shiny paperbacks reflect light, and those bright patches hide the art underneath. Before you shoot:
+  - Light the book from the side at about 45 degrees, not from above, and turn the phone's flash off.
+  - Tilt the book slightly away from the light, or shoot by a window on an overcast day.
+  - Check the photo zoomed in before you put the book away.
+  
+  If glare is already in the photo, look online for a clean image of the same art: a publisher image, another edition or a box set cover. The text on it can differ. Claude lines it up with your photo and swaps in clean pixels only where the glare is (`patch_from_ref.py`). Fixing glare from a single photo alone usually fails on light or misty art.
 - **Spine photos at least 150 px wide.**
 - **Line-art plates work too.** Some special editions publish the stamped or debossed cover art as a line drawing. Claude can recolor it to the cloth color with a pressed-in look (`recolor_plate.py`).
 
