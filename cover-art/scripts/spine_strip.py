@@ -35,6 +35,15 @@ Hazardous Tales (thin):
 Ranger's Apprentice (thin, three background zones):
   spine_strip.py ../cover-art-base/ranger-spine-matched.png rangers --thin --pxmm 59.5 \\
       --x0 11 --x1 270 --cy 1710 --edge-fill --edge-skip 15
+--flatten R G B: even out a dark, low-color background first (a photo of a black or charcoal
+  spine with edge light: grey sides, near-black middle). Each column's background, measured in
+  200-row bands on dark low-saturation pixels, is shifted to R G B; bright ink is protected.
+  Pick R G B as the midpoint of the back and front background at the folds. Sets --bg-rgb to
+  R G B 30 unless given. Without it the outer-column median picked the grey edge light and
+  the dark strip showed as a band (Minecraft: The Island).
+Minecraft: The Island (thin, charcoal spine with edge light):
+  spine_strip.py ../cover-art-base/minecraft-spin.jpeg minecraft --thin --pxmm 60.1 \\
+      --x0 6 --x1 192 --cy 1720 --flatten 59 52 39
 """
 import argparse
 import os
@@ -44,6 +53,35 @@ from scipy.ndimage import gaussian_filter1d, gaussian_filter, maximum_filter1d, 
 
 H = 2400
 PANEL_H = 58.35
+
+
+def flatten_bg(src, target, band=200, dark=100, sat=30):
+    """Shift each column's dark background (per row band) to target; protect bright ink."""
+    nrow, ncol = src.shape[:2]
+    L = src.mean(2)
+    bg = (L < dark) & (src.max(2) - src.min(2) < sat)
+    nb = (nrow + band - 1) // band
+    colbg = np.full((nb, ncol, 3), np.nan, np.float32)
+    for i in range(nb):
+        sl = slice(i * band, min(nrow, (i + 1) * band))
+        for x in range(ncol):
+            m = bg[sl, x]
+            if m.sum() > 20:
+                colbg[i, x] = np.median(src[sl, x][m], 0)
+    for c in range(3):
+        v = colbg[..., c]
+        fallback = np.nanmedian(v) if np.isfinite(v).any() else target[c]
+        for x in range(ncol):
+            ok = np.isfinite(v[:, x])
+            v[:, x] = np.interp(np.arange(nb), np.where(ok)[0], v[ok, x]) if ok.any() else fallback
+    colbg = gaussian_filter1d(gaussian_filter1d(colbg, 1.0, axis=0), 3, axis=1)
+    yc = (np.arange(nb) + 0.5) * band
+    ys = np.arange(nrow)
+    full = np.stack([np.stack([np.interp(ys, yc, colbg[:, x, c]) for c in range(3)], -1)
+                     for x in range(ncol)], 1)
+    w = np.clip(1 - (L - 60) / 120, 0, 1)[..., None]
+    return np.clip(src + (np.asarray(target, np.float32) - full) * w, 0, 255)
+
 
 
 def main():
@@ -63,6 +101,8 @@ def main():
                     help='each side continues its own edge colors row by row (several background zones)')
     ap.add_argument('--edge-skip', type=int, default=0,
                     help='photo rows at head and tail not sampled for the fill (edge light)')
+    ap.add_argument('--flatten', type=float, nargs=3, metavar=('R', 'G', 'B'),
+                    help='even out a dark low-color background (edge light) to this color first')
     ap.add_argument('--out-dir', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'panels'))
     a = ap.parse_args()
     W = 261 if a.thin else 392
@@ -71,6 +111,12 @@ def main():
 
     im = Image.open(a.scan).convert('RGB')
     src = np.asarray(im, np.float32)
+    if a.flatten:
+        src = flatten_bg(src, a.flatten)
+        im = Image.fromarray(src.round().astype(np.uint8))
+        if not a.bg_rgb:
+            a.bg_rgb = list(a.flatten) + [30.0]
+        print('flattened background to', [int(v) for v in a.flatten])
     nrow = src.shape[0]
     s = out_pxmm / a.pxmm
     if a.bg_rgb:
