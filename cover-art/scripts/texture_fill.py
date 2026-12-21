@@ -45,6 +45,8 @@ def _texture(s, ok, n, rng, cw=48, ov=8):
     h = s.shape[0]
     hp = (s - gaussian_filter(s, (4, 4, 0)))[:, ok]
     if hp.shape[1] < cw + ov + 2:
+        print(f'WARNING texture fill: only {hp.shape[1]} plain columns to learn from (need {cw + ov + 2}); '
+              'the fill is flat color. Busy or one-way grain (wood): use stretch_edges.py instead')
         return np.zeros((n, W, 3), np.float32)
     out = np.zeros((n, W, 3), np.float32)
     wsum = np.zeros((n, W, 1), np.float32)

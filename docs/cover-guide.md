@@ -94,6 +94,7 @@ Good inputs make good covers:
   
   If glare is already in the photo, look online for a clean image of the same art: a publisher image, another edition or a box set cover. The text on it can differ. Claude lines it up with your photo and swaps in clean pixels only where the glare is (`patch_from_ref.py`). Fixing glare from a single photo alone usually fails on light or misty art.
 - **Spine photos at least 150 px wide.**
+- **Wood grain and other textures that run one way.** When a photo is a little short of the book's shape, Claude fills the missing edge. On wood grain, a made-up fill shows as a flat band, so Claude stretches the plain wood at the edge in the direction the grain runs instead (`stretch_edges.py`). A grain line that's a bit longer still looks like wood. What to expect: if the photo is cropped tight, Claude may also pull edge text in slightly so it clears the cut.
 - **Line-art plates work too.** Some special editions publish the stamped or debossed cover art as a line drawing. Claude can recolor it to the cloth color with a pressed-in look (`recolor_plate.py`).
 
 Book cover art belongs to its publisher and artist. Covers made this way are for your own ornaments, not for sale.

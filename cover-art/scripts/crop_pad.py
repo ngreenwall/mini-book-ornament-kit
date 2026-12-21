@@ -198,8 +198,11 @@ def main():
             fill, have = f, den[..., 0] > 0.05
         else:
             m = ~have & (den[..., 0] > 0.05); fill[m] = f[m]; have |= m
-    grain = (img - gaussian_filter(img, (3, 3, 0)))[field].std()
-    n = gaussian_filter(np.random.default_rng(a.seed).normal(0, 1, img.shape), (0.8, 0.8, 0))
+    hp = (img - gaussian_filter(img, (3, 3, 0)))[field]
+    grain = 1.4826 * np.median(np.abs(hp - np.median(hp)))   # robust: text edges are not grain
+    # one noise field for all channels: grain varies in lightness, not hue (per-channel
+    # noise showed as rainbow speckle on cream paper, Ingrained back)
+    n = gaussian_filter(np.random.default_rng(a.seed).normal(0, 1, img.shape[:2]), 0.8)[..., None]
     fill = fill + n * (grain / n.std())
     if a.column_fill:
         # rows above or below the scan: continue each column's own edge color straight up or
